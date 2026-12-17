@@ -1,21 +1,16 @@
 # RWC — Retro Wave Compressed Audio Format
 
 
-
 **RWC (`.rwc`)** is an ultra-fast, integer-only, compressed PCM audio format designed specifically for **MS-DOS / PC-DOS 16-bit Real Mode**, **TRDOS 386 (32-bit)**, pre-Pentium x86 CPUs (`8086` / `80286` / `80386` / `80486`), and low-cost 16/32-bit microcontrollers or custom ASIC/FPGA hardware.
-
 
 
 Unlike MP3, OGG, FLAC, or WavPack—which require floating-point math, 32/64-bit integer multiplications, or large look-up tables—the **RWC decoder uses zero multiplications (`MUL`/`IMUL`), zero divisions (`DIV`), and zero FPU instructions**. Every sample is reconstructed using only basic ALU operations: `ADD`, `SUB`, `SHL`, `SAR`, and `MOV`.
 
 
-
 ---
 
 
-
 ## Key Architectural Innovations
-
 
 
 * **Variable Compressed Input $\\rightarrow$ Fixed Raw PCM Output:**
@@ -35,9 +30,7 @@ Unlike MP3, OGG, FLAC, or WavPack—which require floating-point math, 32/64-bit
 &#x20; Because the decoding datapath relies exclusively on shift-and-add arithmetic, it can be implemented in a few hundred logic gates on low-cost silicon/FPGA devices without hardware multiplier blocks.
 
 
-
 ---
-
 
 
 ## File & Chunk Structure (v0.1)
@@ -82,22 +75,16 @@ Each chunk consists of an **8-byte header** followed by the compressed Mid and S
 ## Reference Tools & Usage
 
 
-
 This repository includes dependency-free Python reference tools to encode `.wav` files into `.rwc` and decode `.rwc` back into `.wav` for testing and verification:
-
 
 
 ```bash
 
 # Encode a 16-bit Stereo WAV file into RWC (1:1 native sample rate)
-
 python wav2rwc.py input.wav output.rwc
 
-
-
 # Decode an RWC file back into standard PCM WAV using pure integer shift/add math
-
-python rwc2wav.py output.rwc decoded\_output.wav
+python rwc2wav.py output.rwc decoded_output.wav
 
 ```
 
